@@ -1,0 +1,136 @@
+(function () {
+  const homePage = document.createElement("div");
+  homePage.className = "wrap homePage";
+  homePage.innerHTML = `
+  <header class="top">
+    <div class="bar">
+      <div class="brand">
+        <div class="logo">${ICON_USER}</div>
+        Mycontacts
+      </div>
+      <button class="icon-btn" id="settings" aria-label="Settings">
+        ${ICON_SETTINGS}
+      </button>
+    </div>
+  </header>
+  <main>
+    <div>
+      <div class="label">My profile</div>
+      <div id="me"></div>
+    </div>
+    <div>
+      <div class="label" id="labelPeople">People</div>
+      <div class="search">
+        <label class="field">
+          ${ICON_SEARCH}
+          <input id="querySearching" type="search" placeholder="Search..." autocomplete="off" />
+        </label>
+      </div>
+      <div id="listPeople"></div>
+    </div>
+  </main>
+`;
+  const ME = { name: "Jiwoo Kim", country: "South Korea", region: "Seoul" };
+  const PEOPLE = [
+    { name: "Minseo Park", country: "South Korea", region: "Busan", on: 1 },
+    {
+      name: "Anan Chaiyasit",
+      country: "Thailand",
+      region: "Bangkok",
+      on: 1,
+    },
+    {
+      name: "Emma Johnson",
+      country: "United States",
+      region: "California",
+      on: 0,
+    },
+    { name: "Sakura Tanaka", country: "Japan", region: "Osaka", on: 1 },
+    { name: "Lucas Martin", country: "France", region: "Lyon", on: 0 },
+    { name: "Mei Lin", country: "Taiwan", region: "Taipei", on: 1 },
+    { name: "Arjun Patel", country: "India", region: "Mumbai", on: 0 },
+    { name: "Sofia Rossi", country: "Italy", region: "Florence", on: 1 },
+    { name: "Noah Schmidt", country: "Germany", region: "Hamburg", on: 0 },
+    { name: "Linh Nguyen", country: "Vietnam", region: "Da Nang", on: 1 },
+  ];
+  var COLORS = [
+    "#d761df",
+    "#26c6da",
+    "#00acc1",
+    "#5e3ebc",
+    "#0097a7",
+    "#8bbd60",
+  ];
+
+  function rowPerson(p, i, me) {
+    let c = COLORS[i % COLORS.length];
+    return (
+      '<div class="row' +
+      (me ? " me" : "") +
+      '" data-name="' +
+      esc(p.name) +
+      '">' +
+      '<div class="av" style="background:' +
+      c +
+      '">' +
+      initials(p.name) +
+      (p.on || me ? "<i></i>" : "") +
+      "</div>" +
+      '<div class="info">' +
+      '<div class="name">' +
+      esc(p.name) +
+      (me ? '<span class="tag">Me</span>' : "") +
+      "</div>" +
+      '<div class="sub">' +
+      ICON_GLOBE +
+      esc(p.country) +
+      " · " +
+      esc(p.region) +
+      "</div>" +
+      "</div>" +
+      "</div>"
+    );
+  }
+
+  function homeRender() {
+    let q = homePage
+      .querySelector("#querySearching")
+      .value.trim()
+      .toLowerCase();
+    let res = PEOPLE.filter(function (p) {
+      return (
+        (p.name + " " + p.country + " " + p.region).toLowerCase().indexOf(q) >
+        -1
+      );
+    });
+    homePage.querySelector("#listPeople").innerHTML = res.length
+      ? res
+          .map(function (p, i) {
+            return rowPerson(p, i + 1);
+          })
+          .join("")
+      : '<div class="empty">No contacts found</div>';
+    homePage.querySelector("#labelPeople").textContent =
+      "People (" + res.length + ")";
+    homePage.querySelector("#me").innerHTML = rowPerson(ME, 0, true);
+  }
+
+  homePage.querySelector("#settings").addEventListener("click", function () {
+    toast("Settings");
+    
+  });
+  homePage
+    .querySelector("#querySearching")
+    .addEventListener("input", homeRender);
+  homePage.querySelector("#listPeople").addEventListener("click", function (e) {
+    const row = e.target.closest(".row");
+    if (!row) return;
+
+    const person = PEOPLE.find(function (p) {
+      return p.name === row.dataset.name;
+    });
+    if (person) pushPage("profile", person);
+  });
+
+  addPage("home", homePage, homeRender);
+})();

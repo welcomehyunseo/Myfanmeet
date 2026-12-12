@@ -1,0 +1,198 @@
+
+.homePage header.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  background: #fff;
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+}
+.homePage .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.homePage .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--cyan-d);
+}
+.homePage .logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4dd0e1, var(--cyan));
+  display: grid;
+  place-items: center;
+}
+.homePage .logo svg {
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+}
+.homePage .icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #f6f6f6;
+  color: #bbbbbb;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.homePage .icon-btn:hover {
+  background: #dcdcdc;
+}
+
+.homePage .icon-btn {
+  outline: none; /* 기본 포커스 박스 제거 */
+  user-select: none; /* 길게 눌렀을 때 선택 방지 */
+  -webkit-user-select: none;
+}
+
+/* 키보드 접근성을 위해 키보드 포커스일 때만 표시 */
+.homePage .icon-btn:focus-visible {
+  outline: 2px solid #989898;
+  outline-offset: 2px;
+}
+.homePage .icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.homePage .search {
+  padding: 12px 16px 8px;
+}
+.homePage .field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.5px solid #dedede;
+  border-radius: 14px;
+  padding: 0 12px;
+  height: 44px;
+}
+.homePage .field:focus-within {
+  border-color: #989898;
+  background: #fff;
+}
+.homePage .field svg {
+  width: 18px;
+  height: 18px;
+  stroke: #dedede;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.homePage .field input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 16px;
+  color: var(--ink);
+  min-width: 0;
+}
+.homePage main {
+  padding: 8px 0 24px;
+}
+.homePage .label {
+  padding: 12px 16px 4px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  font-weight: 600;
+}
+.homePage .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.homePage .row:hover {
+  background: #eaeaea;
+}
+.homePage .av {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  position: relative;
+}
+.homePage .av i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2ecc71;
+  border: 2px solid #fff;
+}
+.homePage .info {
+  flex: 1;
+  min-width: 0;
+}
+.homePage .name {
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.homePage .sub {
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.homePage .sub .ico {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.homePage .acts {
+  display: flex;
+  gap: 8px;
+}
+.homePage .me {
+  /*background: var(--cyan-l);*/
+  border-radius: 16px;
+  margin: 4px 8px;
+}
+.homePage .me:hover {
+  /*background: var(--cyan-l);*/
+}
+.homePage .tag {
+  font-size: 11px;
+  background: var(--cyan);
+  color: #fff;
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.homePage .empty {
+  text-align: center;
+  color: var(--mute);
+  padding: 40px 16px;
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>mycontacts.com</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <style>
+      :root {
+        --cyan: #00bcd4;
+        --cyan-d: #0097a7;
+        --cyan-l: #e0f7fa;
+        --ink: #16323a;
+        --mute: #6b858c;
+        --line: #e6f1f3;
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent; /* 모바일 탭 하이라이트 제거 */
+      }
+
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: #fff;
+        z-index: 10;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #fff; /* 배경이 투명하면 아래 홈이 비쳐 보이므로 필수 */
+        overflow-y: auto;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%) translateY(20px);
+        background: var(--ink);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 12px;
+        font-size: 14px;
+        opacity: 0;
+        transition: 0.25s;
+        pointer-events: none;
+        z-index: 99999999999;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%);
+      }
+    </style>
+    <link rel="stylesheet" href="profile.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      function esc(s) {
+        return s.replace(/[&<>"]/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+        });
+      }
+      function initials(n) {
+        return n
+          .split(" ")
+          .map(function (w) {
+            return w[0];
+          })
+          .join("")
+          .slice(0, 2)
+          .toUpperCase();
+      }
+      let timeoutToast;
+      function toast(t) {
+        let e = document.getElementById("toast");
+        e.textContent = t;
+        e.classList.add("show");
+        clearTimeout(timeoutToast);
+        timeoutToast = setTimeout(function () {
+          e.classList.remove("show");
+        }, 1600);
+      }
+    </script>
+    <script src="icons.js"></script>
+    <script src="pages.js"></script>
+    <script src="home.js"></script>
+    <script src="profile.js"></script>
+    <script>
+      pushPage("home");
+    </script>
+  </body>
+</html>

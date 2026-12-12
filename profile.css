@@ -1,0 +1,152 @@
+.profilePage {
+  min-height: 100vh;
+  background: #0b0f14;
+  color: #fff;
+}
+.profilePage svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+.profilePage .icon-btn {
+  background: none;
+  border: 0;
+  color: #fff;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.profilePage .ptop {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #0b0f14;
+}
+.profilePage .ptitle {
+  flex: 1;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.profilePage .pright {
+  display: flex;
+  gap: 4px;
+}
+
+.profilePage .phead {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px;
+}
+.profilePage .pav {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  flex: none;
+}
+.profilePage .pname {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.profilePage .pstats {
+  display: flex;
+  gap: 24px;
+}
+.profilePage .pstats div {
+  display: flex;
+  flex-direction: column;
+}
+.profilePage .pstats b {
+  font-size: 20px;
+  font-weight: 500;
+}
+.profilePage .pstats span {
+  font-size: 15px;
+}
+
+.profilePage .pbtns {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+.profilePage .pbtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 10px;
+  background: #2a303a;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.profilePage .pbtn svg {
+  width: 16px;
+  height: 16px;
+}
+.profilePage .pbtn.sq {
+  flex: none;
+  width: 44px;
+}
+.profilePage .pbtn.sq svg {
+  width: 22px;
+  height: 22px;
+}
+
+.profilePage .ptabs {
+  display: flex;
+  border-bottom: 1px solid #2a303a;
+}
+.profilePage .ptab {
+  flex: 1;
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  color: #8a93a0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.profilePage .ptab.on {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+.profilePage .ptab svg {
+  margin: 0 auto;
+}
+
+.profilePage .pempty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 0;
+}
+.profilePage .pcam {
+  width: 96px;
+  height: 96px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.profilePage .pcam svg {
+  width: 48px;
+  height: 48px;
+}
+.profilePage .ptext {
+  margin-top: 24px;
+  font-size: 26px;
+  font-weight: 700;
+}
