@@ -27,6 +27,22 @@
       <div id="messages"></div>
     </div>
     <div>
+      <div class="label">Subscriptions</div>
+      <div class="sub-row">
+    <div id="subscriptions">
+     <div class="av" style="background:#26c6da">
+      EW
+      </div>
+    </div>
+    <div id="subs">
+     <div class="av" style="background:#26c61a">
+      HS
+      </div>
+    </div>
+    <button id="subExpand" class="sub-arrow" aria-label="더 보기">›</button>
+  </div>
+    </div>
+    <div>
       <div class="label" id="labelPeople">People</div>
       <div class="search">
         <label class="field">
@@ -40,7 +56,15 @@
 `;
   const ME = { name: "Jiwoo Kim", country: "South Korea", region: "Seoul" };
   const PEOPLE = [
-    { name: "Minseo Park", country: "South Korea", region: "Busan", on: 1 },
+    {
+      name: "Minseo Park",
+      country: "South Korea",
+      region: "Busan",
+      on: 1,
+      unread: 2,
+      stars: "1.3K",
+      live: true,
+    },
     {
       name: "Anan Chaiyasit",
       country: "Thailand",
@@ -55,13 +79,19 @@
     },
     { name: "Sakura Tanaka", country: "Japan", region: "Osaka", on: 1 },
     { name: "Lucas Martin", country: "France", region: "Lyon", on: 0 },
-    { name: "Mei Lin", country: "Taiwan", region: "Taipei", on: 1 },
+    { name: "Mei Lin", country: "Taiwan", region: "Taipei", on: 1, unread: 3 },
     { name: "Arjun Patel", country: "India", region: "Mumbai", on: 0 },
     { name: "Sofia Rossi", country: "Italy", region: "Florence", on: 1 },
     { name: "Noah Schmidt", country: "Germany", region: "Hamburg", on: 0 },
-    { name: "Linh Nguyen", country: "Vietnam", region: "Da Nang", on: 1 },
+    {
+      name: "Linh Nguyen",
+      country: "Vietnam",
+      region: "Da Nang",
+      on: 1,
+      unread: 1,
+    },
   ];
-  var COLORS = [
+  const COLORS = [
     "#d761df",
     "#26c6da",
     "#00acc1",
@@ -70,14 +100,18 @@
     "#8bbd60",
   ];
 
+  let openName = null;
+
   function rowPerson(p, i, me) {
     let c = COLORS[i % COLORS.length];
     return (
       '<div class="row' +
       (me ? " me" : "") +
+      (!me && p.name === openName ? " open" : "") +
       '" data-name="' +
       esc(p.name) +
       '">' +
+      '<div class="profile">' +
       '<div class="av" style="background:' +
       c +
       '">' +
@@ -101,6 +135,31 @@
           ICON_BELL +
           "</button>"
         : "") +
+      "</div>" +
+      (me
+        ? ""
+        : '<div class="actions-wrap">' +
+       '<div class="actions">' +
+          '<button class="icon-btn dark" type="button" aria-label="">' +
+          ICON_STAR +
+          (p.stars ? '<span class="badge-info">' + p.stars + "</span>" : "") +
+          "</button>" +
+          '<button class="icon-btn dark" type="button" aria-label="">' +
+          ICON_GIFT +
+          "</button>" +
+          '<button class="icon-btn dark" type="button" aria-label="">' +
+          ICON_PLAY_OUTLINE +
+          (p.live ? '<span class="badge">' + "LIVE" + "</span>" : "") +
+          "</button>" +
+          '<button class="icon-btn dark badge" type="button" aria-label="">' +
+          ICON_MAIL +
+          (p.unread ? '<span class="badge">' + p.unread + "</span>" : "") +
+          "</button>" +
+          '<button class="icon-btn dark" type="button" aria-label="">' +
+          ICON_USER +
+          "</button>" +
+       "</div>" +
+          "</div>") +
       "</div>"
     );
   }
@@ -141,7 +200,21 @@
     const person = PEOPLE.find(function (p) {
       return p.name === row.dataset.name;
     });
-    if (person) pushPage("profile", person);
+    //if (person) pushPage("profile", person);
+  });
+  homePage.querySelector("#listPeople").addEventListener("click", function (e) {
+    const profile = e.target.closest(".profile");
+    if (!profile) return;
+    const row = profile.closest(".row");
+    if (!row || row.classList.contains("me")) return;
+
+    const name = row.dataset.name;
+    openName = openName === name ? null : name;
+
+    // 하나만 열리게 (여러 개 동시에 열려면 이 반복문을 지우고 Set 사용)
+    homePage.querySelectorAll("#listPeople .row").forEach(function (r) {
+      r.classList.toggle("open", r.dataset.name === openName);
+    });
   });
 
   addPage("home", homePage, homeRender);

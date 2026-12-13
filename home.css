@@ -44,9 +44,20 @@
 .homePage .icon-btn {
   width: 40px;
   height: 40px;
-  border: 0;
+  border: 0px solid #bbbbbb;
   border-radius: 50%;
-  background: #f6f6f6;
+  background: transparent;
+  color: #bbbbbb;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.homePage .icon-btn.dark {
+  width: 40px;
+  height: 40px;
+  border: 0.7px solid #828282;
+  border-radius: 50%;
+  background: transparent;
   color: #bbbbbb;
   display: grid;
   place-items: center;
@@ -54,6 +65,9 @@
 }
 .homePage .icon-btn:hover {
   background: #dcdcdc;
+}
+.homePage .icon-btn.dark:hover {
+  background: #383838;
 }
 
 .homePage .icon-btn {
@@ -83,6 +97,94 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.homePage .icon-btn { position: relative; }
+.homePage .icon-btn .badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+.homePage .icon-btn .badge-info {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.homePage .av {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  position: relative;
+}
+.homePage .av i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2ecc71;
+  border: 2px solid #fff;
+}
+
+.homePage .sub-row {
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.homePage .sub-row #subs {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;      /* 접힌 상태: 한 줄만 */
+}
+.homePage .sub-row .sub-avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ddd;
+}
+.homePage .sub-row .sub-arrow {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #eee;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
 .homePage .search {
   padding: 12px 16px 8px;
 }
@@ -130,47 +232,33 @@
 }
 .homePage .row {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
+  align-items: start;
+  justify-content: center;
+  flex-direction: column;
+    min-height: 0;
 }
 .homePage .row:hover {
   background: #eaeaea;
 }
-.homePage .av {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-weight: 700;
-  font-size: 17px;
-  position: relative;
+.homePage .row .profile {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
 }
-.homePage .av i {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #2ecc71;
-  border: 2px solid #fff;
-}
-.homePage .info {
+.homePage .row .profile .info {
   flex: 1;
   min-width: 0;
 }
-.homePage .name {
+.homePage .row .profile .name {
   font-weight: 600;
   font-size: 16px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.homePage .sub {
+.homePage .row .profile .sub {
   font-size: 13px;
   color: var(--mute);
   white-space: nowrap;
@@ -180,15 +268,45 @@
   align-items: center;
   gap: 4px;
 }
-.homePage .sub .ico {
+.homePage .row .profile .sub .ico {
   width: 12px;
   height: 12px;
   flex: none;
 }
-.homePage .acts {
+.homePage .row .actions {
+  width: 100%;
   display: flex;
   gap: 8px;
+  
+  
+  align-items: center;
+  justify-content: space-between;
 }
+.homePage .row .actions-wrap {
+  width: 100%;
+  background: #0b0f14;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;  
+}
+.homePage .row.open .actions-wrap {
+  grid-template-rows: 1fr;  
+}
+.homePage .row .actions-wrap > .actions {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  padding: 0px 16px;
+}
+.homePage .row.open .actions-wrap > .actions {
+  opacity: 1;
+}
+.homePage .row:not(.me) .profile { cursor: pointer; }
+.homePage .row .actions-wrap button {
+  margin: 20px 0px;
+}
+
 .homePage .me {
   /*background: var(--cyan-l);*/
   border-radius: 16px;
