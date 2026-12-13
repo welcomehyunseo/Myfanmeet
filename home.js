@@ -127,19 +127,19 @@
         : `
       <div class="actions-wrap">
         <div class="actions">
-          <button class="icon-btn dark" type="button" aria-label="">
+          <button class="icon-btn dark" data-action="stars" type="button" aria-label="">
             ${ICON_STAR}${p.stars ? `<span class="badge-info">${p.stars}</span>` : ""}
           </button>
-          <button class="icon-btn dark" type="button" aria-label="">
+          <button class="icon-btn dark" data-action="gift" type="button" aria-label="">
             ${ICON_GIFT}
           </button>
-          <button class="icon-btn dark" type="button" aria-label="">
+          <button class="icon-btn dark" data-action="play" type="button" aria-label="">
             ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">LIVE</span>` : ""}
           </button>
-          <button class="icon-btn dark badge" type="button" aria-label="">
+          <button class="icon-btn dark badge" data-action="messages" type="button" aria-label="">
             ${ICON_MAIL}${p.unread ? `<span class="badge">${p.unread}</span>` : ""}
           </button>
-          <button class="icon-btn dark" type="button" aria-label="">
+          <button class="icon-btn dark" data-action="user" type="button" aria-label="">
             ${ICON_USER}
           </button>
         </div>
@@ -148,6 +148,8 @@
     }
   </div>
 `;
+
+  
   }
 
   function homeRender() {
@@ -176,6 +178,7 @@
   homePage.querySelector("#settings").addEventListener("click", function () {
     toast("Settings");
   });
+  
   homePage
     .querySelector("#querySearching")
     .addEventListener("input", homeRender);
@@ -189,19 +192,25 @@
     //if (person) pushPage("profile", person);
   });
   homePage.querySelector("#listPeople").addEventListener("click", function (e) {
-    const profile = e.target.closest(".profile");
-    if (!profile) return;
-    const row = profile.closest(".row");
-    if (!row || row.classList.contains("me")) return;
+  const row = e.target.closest(".row");
+  if (!row || row.classList.contains("me")) return;
+  const name = row.dataset.name;
 
-    const name = row.dataset.name;
-    openName = openName === name ? null : name;
+  // actions 버튼 클릭
+  const btn = e.target.closest("[data-action]");
+  if (btn) {
+    console.log(btn.dataset.action, name);
+    toast(btn.dataset.action + " · " + name);
+    return;
+  }
 
-    // 하나만 열리게 (여러 개 동시에 열려면 이 반복문을 지우고 Set 사용)
-    homePage.querySelectorAll("#listPeople .row").forEach(function (r) {
-      r.classList.toggle("open", r.dataset.name === openName);
-    });
+  // profile 클릭 → 열기/닫기
+  if (!e.target.closest(".profile")) return;
+  openName = openName === name ? null : name;
+  homePage.querySelectorAll("#listPeople .row").forEach(function (r) {
+    r.classList.toggle("open", r.dataset.name === openName);
   });
+});
 
   addPage("home", homePage, homeRender);
   pushPage("home");
