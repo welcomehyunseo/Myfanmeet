@@ -6,17 +6,25 @@
     <div class="bar">
       <div class="brand">
         <div class="logo">${ICON_USER}</div>
-        Mycontacts
+        Myfanmeet
       </div>
+      <div class="btn-group">
       <button class="icon-btn" id="settings" aria-label="Settings">
         ${ICON_SETTINGS}
       </button>
+      </div>
     </div>
   </header>
   <main>
     <div>
       <div class="label">My profile</div>
-      <div id="me"></div>
+      <div id="me">
+       
+       </div>
+    </div>
+    <div>
+      <div class="label">Messages</div>
+      <div id="messages"></div>
     </div>
     <div>
       <div class="label" id="labelPeople">People</div>
@@ -82,12 +90,17 @@
       (me ? '<span class="tag">Me</span>' : "") +
       "</div>" +
       '<div class="sub">' +
-      ICON_GLOBE +
+      ICON_PIN +
       esc(p.country) +
       " · " +
       esc(p.region) +
       "</div>" +
       "</div>" +
+      (me
+        ? '<button class="icon-btn" type="button" aria-label="알림">' +
+          ICON_BELL +
+          "</button>"
+        : "") +
       "</div>"
     );
   }
@@ -117,7 +130,6 @@
 
   homePage.querySelector("#settings").addEventListener("click", function () {
     toast("Settings");
-    
   });
   homePage
     .querySelector("#querySearching")
@@ -133,4 +145,5 @@
   });
 
   addPage("home", homePage, homeRender);
+  pushPage("home");
 })();

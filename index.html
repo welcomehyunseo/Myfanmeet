@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>mycontacts.com</title>
+    <title>myfanmeet.com</title>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -80,42 +80,15 @@
     <link rel="stylesheet" href="home.css" />
   </head>
   <body>
-
     <div class="toast" id="toast"></div>
 
-    <script>
-      function esc(s) {
-        return s.replace(/[&<>"]/g, function (c) {
-          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-        });
-      }
-      function initials(n) {
-        return n
-          .split(" ")
-          .map(function (w) {
-            return w[0];
-          })
-          .join("")
-          .slice(0, 2)
-          .toUpperCase();
-      }
-      let timeoutToast;
-      function toast(t) {
-        let e = document.getElementById("toast");
-        e.textContent = t;
-        e.classList.add("show");
-        clearTimeout(timeoutToast);
-        timeoutToast = setTimeout(function () {
-          e.classList.remove("show");
-        }, 1600);
-      }
-    </script>
+    <script src="utils.js"></script>
     <script src="icons.js"></script>
     <script src="pages.js"></script>
+    
     <script src="home.js"></script>
     <script src="profile.js"></script>
-    <script>
-      pushPage("home");
-    </script>
+    
+    
   </body>
 </html>

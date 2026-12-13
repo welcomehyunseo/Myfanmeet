@@ -6,6 +6,7 @@
   z-index: 5;
   border-bottom: 1px solid var(--line);
 }
+
 .homePage .bar {
   display: flex;
   align-items: center;
@@ -33,6 +34,13 @@
   height: 18px;
   fill: #fff;
 }
+.homePage header .bar .btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 5px
+}
 .homePage .icon-btn {
   width: 40px;
   height: 40px;
@@ -52,12 +60,19 @@
   outline: none; /* 기본 포커스 박스 제거 */
   user-select: none; /* 길게 눌렀을 때 선택 방지 */
   -webkit-user-select: none;
+
+  display: flex;
+  flex-direction: row;
+  min-width: fit-content;
+  justify-content: center;
+  align-items: center;
 }
 
 /* 키보드 접근성을 위해 키보드 포커스일 때만 표시 */
 .homePage .icon-btn:focus-visible {
   outline: 2px solid #989898;
   outline-offset: 2px;
+  
 }
 .homePage .icon-btn svg {
   width: 20px;
