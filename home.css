@@ -139,6 +139,9 @@
   font-weight: 700;
   font-size: 17px;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .homePage .av i {
   position: absolute;

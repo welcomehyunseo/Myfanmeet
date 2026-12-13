@@ -104,64 +104,50 @@
 
   function rowPerson(p, i, me) {
     let c = COLORS[i % COLORS.length];
-    return (
-      '<div class="row' +
-      (me ? " me" : "") +
-      (!me && p.name === openName ? " open" : "") +
-      '" data-name="' +
-      esc(p.name) +
-      '">' +
-      '<div class="profile">' +
-      '<div class="av" style="background:' +
-      c +
-      '">' +
-      initials(p.name) +
-      (p.on || me ? "<i></i>" : "") +
-      "</div>" +
-      '<div class="info">' +
-      '<div class="name">' +
-      esc(p.name) +
-      (me ? '<span class="tag">Me</span>' : "") +
-      "</div>" +
-      '<div class="sub">' +
-      ICON_PIN +
-      esc(p.country) +
-      " · " +
-      esc(p.region) +
-      "</div>" +
-      "</div>" +
-      (me
-        ? '<button class="icon-btn" type="button" aria-label="알림">' +
-          ICON_BELL +
-          "</button>"
-        : "") +
-      "</div>" +
-      (me
+    
+    return `
+  <div class="row ${me ? "me" : ""}${!me && p.name === openName ? " open" : ""}" data-name="${esc(p.name)}">
+    <div class="profile">
+      <div class="av" style="background:${c}">
+        ${initials(p.name)}${p.on || me ? "<i></i>" : ""}
+      </div>
+      <div class="info">
+        <div class="name">
+          ${esc(p.name)}${me ? `<span class="tag">Me</span>` : ""}
+        </div>
+        <div class="sub">
+          ${ICON_PIN}${esc(p.country)} · ${esc(p.region)}
+        </div>
+      </div>
+      ${me ? `<button class="icon-btn" type="button" aria-label="알림">${ICON_BELL}</button>` : ""}
+    </div>
+    ${
+      me
         ? ""
-        : '<div class="actions-wrap">' +
-       '<div class="actions">' +
-          '<button class="icon-btn dark" type="button" aria-label="">' +
-          ICON_STAR +
-          (p.stars ? '<span class="badge-info">' + p.stars + "</span>" : "") +
-          "</button>" +
-          '<button class="icon-btn dark" type="button" aria-label="">' +
-          ICON_GIFT +
-          "</button>" +
-          '<button class="icon-btn dark" type="button" aria-label="">' +
-          ICON_PLAY_OUTLINE +
-          (p.live ? '<span class="badge">' + "LIVE" + "</span>" : "") +
-          "</button>" +
-          '<button class="icon-btn dark badge" type="button" aria-label="">' +
-          ICON_MAIL +
-          (p.unread ? '<span class="badge">' + p.unread + "</span>" : "") +
-          "</button>" +
-          '<button class="icon-btn dark" type="button" aria-label="">' +
-          ICON_USER +
-          "</button>" +
-       "</div>" +
-          "</div>") +
-      "</div>"
-    );
+        : `
+      <div class="actions-wrap">
+        <div class="actions">
+          <button class="icon-btn dark" type="button" aria-label="">
+            ${ICON_STAR}${p.stars ? `<span class="badge-info">${p.stars}</span>` : ""}
+          </button>
+          <button class="icon-btn dark" type="button" aria-label="">
+            ${ICON_GIFT}
+          </button>
+          <button class="icon-btn dark" type="button" aria-label="">
+            ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">LIVE</span>` : ""}
+          </button>
+          <button class="icon-btn dark badge" type="button" aria-label="">
+            ${ICON_MAIL}${p.unread ? `<span class="badge">${p.unread}</span>` : ""}
+          </button>
+          <button class="icon-btn dark" type="button" aria-label="">
+            ${ICON_USER}
+          </button>
+        </div>
+      </div>
+      `
+    }
+  </div>
+`;
   }
 
   function homeRender() {
