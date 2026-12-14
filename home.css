@@ -1,3 +1,6 @@
+.homePage {
+  --padding-x: 16px;
+}
 
 .homePage header.top {
   position: sticky;
@@ -11,7 +14,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 12px var(--padding-x);
 }
 .homePage .brand {
   display: flex;
@@ -39,7 +42,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: row;
-  gap: 5px
+  gap: 5px;
 }
 .homePage .icon-btn {
   width: 40px;
@@ -86,7 +89,6 @@
 .homePage .icon-btn:focus-visible {
   outline: 2px solid #989898;
   outline-offset: 2px;
-  
 }
 .homePage .icon-btn svg {
   width: 20px;
@@ -98,7 +100,9 @@
   stroke-linejoin: round;
 }
 
-.homePage .icon-btn { position: relative; }
+.homePage .icon-btn {
+  position: relative;
+}
 .homePage .icon-btn .badge {
   position: absolute;
   top: -2px;
@@ -155,7 +159,7 @@
 }
 
 .homePage .sub-row {
-  padding: 12px 16px;
+  padding: 12px var(--padding-x);
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -166,7 +170,7 @@
   gap: 8px;
   flex: 1;
   min-width: 0;
-  overflow: hidden;      /* 접힌 상태: 한 줄만 */
+  overflow: hidden; /* 접힌 상태: 한 줄만 */
 }
 .homePage .sub-row .sub-avatar {
   width: 48px;
@@ -185,13 +189,18 @@
   background: #eee;
   font-size: 22px;
   cursor: pointer;
-  transition: transform .2s;
+  transition: transform 0.2s;
 }
 
 .homePage .search {
-  padding: 12px 16px 8px;
+  padding: 10px var(--padding-x);
+  display: flex;
+  gap: 5px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-content: center;
 }
-.homePage .field {
+.homePage .search .field {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -201,11 +210,11 @@
   padding: 0 12px;
   height: 44px;
 }
-.homePage .field:focus-within {
+.homePage .search .field:focus-within {
   border-color: #989898;
   background: #fff;
 }
-.homePage .field svg {
+.homePage .search .field svg {
   width: 18px;
   height: 18px;
   stroke: #dedede;
@@ -213,7 +222,7 @@
   stroke-width: 2;
   stroke-linecap: round;
 }
-.homePage .field input {
+.homePage .search .field input {
   flex: 1;
   border: 0;
   outline: 0;
@@ -223,10 +232,9 @@
   min-width: 0;
 }
 .homePage main {
-  padding: 8px 0 24px;
 }
 .homePage .label {
-  padding: 12px 16px 4px;
+  padding: 12px var(--padding-x) 4px;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -238,7 +246,7 @@
   align-items: start;
   justify-content: center;
   flex-direction: column;
-    min-height: 0;
+  min-height: 0;
 }
 .homePage .row:hover {
   background: #eaeaea;
@@ -248,7 +256,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px;
+  padding: 10px var(--padding-x);
 }
 .homePage .row .profile .info {
   flex: 1;
@@ -280,8 +288,7 @@
   width: 100%;
   display: flex;
   gap: 8px;
-  
-  
+
   align-items: center;
   justify-content: space-between;
 }
@@ -290,22 +297,24 @@
   background: #0b0f14;
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.25s ease;  
+  transition: grid-template-rows 0.25s ease;
 }
 .homePage .row.open .actions-wrap {
-  grid-template-rows: 1fr;  
+  grid-template-rows: 1fr;
 }
 .homePage .row .actions-wrap > .actions {
   overflow: hidden;
   min-height: 0;
   opacity: 0;
   transition: opacity 0.25s ease;
-  padding: 0px 16px;
+  padding: 0px var(--padding-x);
 }
 .homePage .row.open .actions-wrap > .actions {
   opacity: 1;
 }
-.homePage .row:not(.me) .profile { cursor: pointer; }
+.homePage .row:not(.me) .profile {
+  cursor: pointer;
+}
 .homePage .row .actions-wrap button {
   margin: 20px 0px;
 }

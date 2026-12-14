@@ -49,6 +49,8 @@
   </section>
 `;
 
+  function profileRender(name) {}
+
   // 이벤트
   var $p = (s) => profilePage.querySelector(s);
 
@@ -71,5 +73,5 @@
     });
   });
 
-  addPage("profile", profilePage);
+  addPage("profile", profilePage, profileRender);
 })();

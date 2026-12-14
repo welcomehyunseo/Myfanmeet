@@ -18,9 +18,7 @@
   <main>
     <div>
       <div class="label">My profile</div>
-      <div id="me">
-       
-       </div>
+      <div id="me"></div>
     </div>
     <div>
       <div class="label">Messages</div>
@@ -29,18 +27,16 @@
     <div>
       <div class="label">Subscriptions</div>
       <div class="sub-row">
-    <div id="subscriptions">
-     <div class="av" style="background:#26c6da">
-      EW
+        <div id="subs">
+          <div class="av" style="background:#26c6da">
+          EW
+          </div>
+          <div class="av" style="background:#26c61a">
+          HS
+          </div>
+        </div>
+        <button id="subExpand" class="sub-arrow" aria-label="더 보기">›</button>
       </div>
-    </div>
-    <div id="subs">
-     <div class="av" style="background:#26c61a">
-      HS
-      </div>
-    </div>
-    <button id="subExpand" class="sub-arrow" aria-label="더 보기">›</button>
-  </div>
     </div>
     <div>
       <div class="label" id="labelPeople">People</div>
@@ -49,6 +45,9 @@
           ${ICON_SEARCH}
           <input id="querySearching" type="search" placeholder="Search..." autocomplete="off" />
         </label>
+        <button class="icon-btn" id="searchFilter" aria-label="">
+        ${ICON_FILTER_SLIDERS}
+      </button>
       </div>
       <div id="listPeople"></div>
     </div>
@@ -204,7 +203,7 @@
     if (btn) {
       //console.log(btn.dataset.action, name);
       const action = btn.dataset.action;
-      
+
       if (action == ACTION_STAR) {
         toast("Star to " + name);
       }
