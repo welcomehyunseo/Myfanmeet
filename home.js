@@ -99,12 +99,17 @@
     "#0097a7",
     "#8bbd60",
   ];
+  const ACTION_STAR = "ACTION_STAR";
+  const ACTION_GIFT = "ACTION_GIFT";
+  const ACTION_PLAY = "ACTION_PLAY";
+  const ACTION_MSG = "ACTION_MSG";
+  const ACTION_USER = "ACTION_USER";
 
   let openName = null;
 
   function rowPerson(p, i, me) {
     let c = COLORS[i % COLORS.length];
-    
+
     return `
   <div class="row ${me ? "me" : ""}${!me && p.name === openName ? " open" : ""}" data-name="${esc(p.name)}">
     <div class="profile">
@@ -127,19 +132,19 @@
         : `
       <div class="actions-wrap">
         <div class="actions">
-          <button class="icon-btn dark" data-action="stars" type="button" aria-label="">
+          <button class="icon-btn dark" data-action="${ACTION_STAR}" type="button" aria-label="">
             ${ICON_STAR}${p.stars ? `<span class="badge-info">${p.stars}</span>` : ""}
           </button>
-          <button class="icon-btn dark" data-action="gift" type="button" aria-label="">
+          <button class="icon-btn dark" data-action="${ACTION_GIFT}" type="button" aria-label="">
             ${ICON_GIFT}
           </button>
-          <button class="icon-btn dark" data-action="play" type="button" aria-label="">
+          <button class="icon-btn dark" data-action="${ACTION_PLAY}" type="button" aria-label="">
             ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">LIVE</span>` : ""}
           </button>
-          <button class="icon-btn dark badge" data-action="messages" type="button" aria-label="">
+          <button class="icon-btn dark badge" data-action="${ACTION_MSG}" type="button" aria-label="">
             ${ICON_MAIL}${p.unread ? `<span class="badge">${p.unread}</span>` : ""}
           </button>
-          <button class="icon-btn dark" data-action="user" type="button" aria-label="">
+          <button class="icon-btn dark" data-action="${ACTION_USER}" type="button" aria-label="">
             ${ICON_USER}
           </button>
         </div>
@@ -148,8 +153,6 @@
     }
   </div>
 `;
-
-  
   }
 
   function homeRender() {
@@ -178,7 +181,7 @@
   homePage.querySelector("#settings").addEventListener("click", function () {
     toast("Settings");
   });
-  
+
   homePage
     .querySelector("#querySearching")
     .addEventListener("input", homeRender);
@@ -192,25 +195,47 @@
     //if (person) pushPage("profile", person);
   });
   homePage.querySelector("#listPeople").addEventListener("click", function (e) {
-  const row = e.target.closest(".row");
-  if (!row || row.classList.contains("me")) return;
-  const name = row.dataset.name;
+    const row = e.target.closest(".row");
+    if (!row || row.classList.contains("me")) return;
+    const name = row.dataset.name;
 
-  // actions 버튼 클릭
-  const btn = e.target.closest("[data-action]");
-  if (btn) {
-    console.log(btn.dataset.action, name);
-    toast(btn.dataset.action + " · " + name);
-    return;
-  }
+    // actions 버튼 클릭
+    const btn = e.target.closest("[data-action]");
+    if (btn) {
+      //console.log(btn.dataset.action, name);
+      const action = btn.dataset.action;
+      
+      if (action == ACTION_STAR) {
+        toast("Star to " + name);
+      }
+      if (action == ACTION_GIFT) {
+        toast("Gift to " + name);
+      }
+      if (action == ACTION_PLAY) {
+        toast("Play for " + name);
 
-  // profile 클릭 → 열기/닫기
-  if (!e.target.closest(".profile")) return;
-  openName = openName === name ? null : name;
-  homePage.querySelectorAll("#listPeople .row").forEach(function (r) {
-    r.classList.toggle("open", r.dataset.name === openName);
+        pushPage("play", name);
+      }
+      if (action == ACTION_MSG) {
+        toast("Message to " + name);
+
+        pushPage("messages", name);
+      }
+      if (action == ACTION_USER) {
+        toast(name + "'s profile");
+
+        pushPage("profile", name);
+      }
+      return;
+    }
+
+    // profile 클릭 → 열기/닫기
+    if (!e.target.closest(".profile")) return;
+    openName = openName === name ? null : name;
+    homePage.querySelectorAll("#listPeople .row").forEach(function (r) {
+      r.classList.toggle("open", r.dataset.name === openName);
+    });
   });
-});
 
   addPage("home", homePage, homeRender);
   pushPage("home");
