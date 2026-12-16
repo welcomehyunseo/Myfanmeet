@@ -9,9 +9,12 @@
         Myfanmeet
       </div>
       <div class="btn-group">
-      <button class="icon-btn" id="settings" aria-label="Settings">
+        <button class="icon-btn" id="settings" aria-label="Settings">
         ${ICON_SETTINGS}
-      </button>
+        </button>
+        <button class="my-av" id="myProfile" aria-label="My profile">
+          ${initials("Oliver Smith")}
+        </button> 
       </div>
     </div>
   </header>
@@ -164,7 +167,6 @@
           })
           .join("")
       : '<div class="empty">No contacts found</div>';
-  
   }
 
   homePage.querySelector("#settings").addEventListener("click", function () {

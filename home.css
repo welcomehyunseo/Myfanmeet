@@ -44,6 +44,23 @@
   flex-direction: row;
   gap: 5px;
 }
+
+.homePage .my-av {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
 .homePage .icon-btn {
   width: 40px;
   height: 40px;
@@ -146,7 +163,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  
 }
 .homePage .av i {
   position: absolute;
@@ -213,7 +229,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  
 }
 
 .homePage .search {
