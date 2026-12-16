@@ -146,6 +146,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  
 }
 .homePage .av i {
   position: absolute;
@@ -158,13 +159,17 @@
   border: 2px solid #fff;
 }
 
-.homePage .sub-row {
+.homePage main .main-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.homePage .msg-row {
   padding: 12px var(--padding-x);
   display: flex;
   align-items: flex-start;
   gap: 8px;
 }
-.homePage .sub-row #subs {
+.homePage .msg-row #msgs {
   display: flex;
   align-items: start;
   gap: 8px;
@@ -172,7 +177,7 @@
   min-width: 0;
   overflow: hidden; /* 접힌 상태: 한 줄만 */
 }
-.homePage .sub-row .sub-avatar {
+.homePage .msg-row .msg-avatar {
   width: 48px;
   height: 48px;
   flex: none;
@@ -180,8 +185,10 @@
   object-fit: cover;
   background: #ddd;
 }
-.homePage .sub-row .sub-arrow {
-  flex: none;
+.homePage .msg-row .msg-arrow {
+  flex: flex;
+  justify-content: center;
+  align-items: center;
   width: 48px;
   height: 48px;
   border: none;
@@ -190,6 +197,23 @@
   font-size: 22px;
   cursor: pointer;
   transition: transform 0.2s;
+}
+.homePage .msg-row .unread-badge {
+  position: absolute;
+  top: 0px;
+  right: -1px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #fe4035;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
 }
 
 .homePage .search {
@@ -231,45 +255,36 @@
   color: var(--ink);
   min-width: 0;
 }
-.homePage main {
-}
-.homePage .label {
-  padding: 12px var(--padding-x) 4px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--mute);
-  font-weight: 600;
-}
-.homePage .row {
+
+.homePage #listPeople .row {
   display: flex;
   align-items: start;
   justify-content: center;
   flex-direction: column;
   min-height: 0;
 }
-.homePage .row:hover {
+.homePage #listPeople .row:hover {
   background: #eaeaea;
 }
-.homePage .row .profile {
+.homePage #listPeople .row .profile {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px var(--padding-x);
 }
-.homePage .row .profile .info {
+.homePage #listPeople .row .profile .info {
   flex: 1;
   min-width: 0;
 }
-.homePage .row .profile .name {
+.homePage #listPeople .row .profile .name {
   font-weight: 600;
   font-size: 16px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.homePage .row .profile .sub {
+.homePage #listPeople .row .profile .sub {
   font-size: 13px;
   color: var(--mute);
   white-space: nowrap;
@@ -279,12 +294,12 @@
   align-items: center;
   gap: 4px;
 }
-.homePage .row .profile .sub .ico {
+.homePage #listPeople .row .profile .sub .ico {
   width: 12px;
   height: 12px;
   flex: none;
 }
-.homePage .row .actions {
+.homePage #listPeople .row .actions {
   width: 100%;
   display: flex;
   gap: 8px;
@@ -292,41 +307,33 @@
   align-items: center;
   justify-content: space-between;
 }
-.homePage .row .actions-wrap {
+.homePage #listPeople .row .actions-wrap {
   width: 100%;
-  background: #0b0f14;
+  background: #313131;
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.25s ease;
 }
-.homePage .row.open .actions-wrap {
+.homePage #listPeople .row.open .actions-wrap {
   grid-template-rows: 1fr;
 }
-.homePage .row .actions-wrap > .actions {
+.homePage #listPeople .row .actions-wrap > .actions {
   overflow: hidden;
   min-height: 0;
   opacity: 0;
   transition: opacity 0.25s ease;
   padding: 0px var(--padding-x);
 }
-.homePage .row.open .actions-wrap > .actions {
+.homePage #listPeople .row.open .actions-wrap > .actions {
   opacity: 1;
 }
-.homePage .row:not(.me) .profile {
+.homePage #listPeople .row:not(.me) .profile {
   cursor: pointer;
 }
-.homePage .row .actions-wrap button {
+.homePage #listPeople .row .actions-wrap button {
   margin: 20px 0px;
 }
 
-.homePage .me {
-  /*background: var(--cyan-l);*/
-  border-radius: 16px;
-  margin: 4px 8px;
-}
-.homePage .me:hover {
-  /*background: var(--cyan-l);*/
-}
 .homePage .tag {
   font-size: 11px;
   background: var(--cyan);

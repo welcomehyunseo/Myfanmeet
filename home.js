@@ -16,30 +16,22 @@
     </div>
   </header>
   <main>
-    <div>
-      <div class="label">My profile</div>
-      <div id="me"></div>
-    </div>
-    <div>
-      <div class="label">Messages</div>
-      <div id="messages"></div>
-    </div>
-    <div>
-      <div class="label">Subscriptions</div>
-      <div class="sub-row">
-        <div id="subs">
+    <div class="main-row">
+      <div class="msg-row">
+        <div id="msgs">
           <div class="av" style="background:#26c6da">
           EW
+          <span class="unread-badge">3</span>
           </div>
           <div class="av" style="background:#26c61a">
           HS
-          </div>
+          <span class="unread-badge">99</span>
+         </div>
         </div>
-        <button id="subExpand" class="sub-arrow" aria-label="더 보기">›</button>
+        <button id="msgExpand" class="msg-arrow" aria-label="">›</button>
       </div>
     </div>
-    <div>
-      <div class="label" id="labelPeople">People</div>
+    <div class="main-row">
       <div class="search">
         <label class="field">
           ${ICON_SEARCH}
@@ -172,9 +164,7 @@
           })
           .join("")
       : '<div class="empty">No contacts found</div>';
-    homePage.querySelector("#labelPeople").textContent =
-      "People (" + res.length + ")";
-    homePage.querySelector("#me").innerHTML = rowPerson(ME, 0, true);
+  
   }
 
   homePage.querySelector("#settings").addEventListener("click", function () {
@@ -237,5 +227,4 @@
   });
 
   addPage("home", homePage, homeRender);
-  pushPage("home");
 })();
