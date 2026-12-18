@@ -58,20 +58,22 @@
       unread: 2,
       stars: "1.3K",
       live: true,
-       callWith: "Anan Chaiyasit",
+      callWith: "Anan Chaiyasit",
+      category: "Singing",
     },
     {
       name: "Anan Chaiyasit",
       country: "Thailand",
       region: "Bangkok",
       on: 1,
-      callWith: "Minseo Park", 
+      callWith: "Minseo Park",
     },
     {
       name: "Emma Johnson",
       country: "United States",
       region: "California",
       on: 0,
+      category: "JustChatting",
     },
     { name: "Sakura Tanaka", country: "Japan", region: "Osaka", on: 1 },
     { name: "Lucas Martin", country: "France", region: "Lyon", on: 0 },
@@ -103,13 +105,13 @@
 
   let openName = null;
 
-function callColor(name) {
-  const idx = PEOPLE.findIndex(function (p) {
-    return p.name === name;
-  });
-  return COLORS[(idx < 0 ? 0 : idx) % COLORS.length];
-}
-  
+  function callColor(name) {
+    const idx = PEOPLE.findIndex(function (p) {
+      return p.name === name;
+    });
+    return COLORS[(idx < 0 ? 0 : idx) % COLORS.length];
+  }
+
   function rowPerson(p, i, me) {
     let c = COLORS[i % COLORS.length];
 
@@ -117,20 +119,21 @@ function callColor(name) {
   <div class="row ${me ? "me" : ""}${!me && p.name === openName ? " open" : ""}" data-name="${esc(p.name)}">
     <div class="profile">
       <div class="av-group">
-  <div class="av" style="background:${c}">
-    ${initials(p.name)}${p.on || me ? (p.callWith ? "" :"<i></i>") : ""}
-  </div>
-  ${
-    p.callWith
-      ? `<div class="call-av" style="background:${callColor(p.callWith)}" title="${esc(p.callWith)}와(과) 통화 중">
-           ${initials(p.callWith)}
-         </div>`
-      : ""
-  }
-</div>
+        <div class="av" style="background:${c}">
+          ${initials(p.name)}${p.on || me ? (p.callWith ? "" : "<i></i>") : ""}
+        </div>
+        ${
+        p.callWith
+     ? `<div class="call-av" style="background:${callColor(p.callWith)}" title="${esc(p.callWith)}">
+          ${initials(p.callWith)}
+        </div>`
+     : ``
+        }   
+      </div>
       <div class="info">
         <div class="name">
-          ${esc(p.name)}${me ? `<span class="tag">Me</span>` : ""}
+         ${esc(p.name)}${me ? `<span class="tag">Me</span>` : ""}
+          ${p.category ? `<span class="cat" data-cat="${esc(p.category)}">${esc(p.category)}</span>` : ""}
         </div>
         <div class="sub">
           ${ICON_PIN}${esc(p.country)} · ${esc(p.region)}
@@ -151,7 +154,7 @@ function callColor(name) {
             ${ICON_GIFT}
           </button>
           <button class="icon-btn dark" data-action="${ACTION_PLAY}" type="button" aria-label="">
-            ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">LIVE</span>` : ""}
+            ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">• • •</span>` : ""}
           </button>
           <button class="icon-btn dark badge" data-action="${ACTION_MSG}" type="button" aria-label="">
             ${ICON_MAIL}${p.unread ? `<span class="badge">${p.unread}</span>` : ""}
