@@ -154,7 +154,7 @@
             ${ICON_GIFT}
           </button>
           <button class="icon-btn dark" data-action="${ACTION_PLAY}" type="button" aria-label="">
-            ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">• • •</span>` : ""}
+            ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">ON</span>` : ""}
           </button>
           <button class="icon-btn dark badge" data-action="${ACTION_MSG}" type="button" aria-label="">
             ${ICON_MAIL}${p.unread ? `<span class="badge">${p.unread}</span>` : ""}
