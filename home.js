@@ -6,7 +6,6 @@
     <header class="top">
       <div class="bar">
         <div class="brand">
-          <div class="logo">${ICON_USER}</div>
           Myfanmeet
         </div>
         <div class="btn-group">
