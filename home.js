@@ -1,52 +1,54 @@
 (function () {
   const homePage = document.createElement("div");
-  homePage.className = "wrap homePage";
+  homePage.className = "homePage";
   homePage.innerHTML = `
-  <header class="top">
-    <div class="bar">
-      <div class="brand">
-        <div class="logo">${ICON_USER}</div>
-        Myfanmeet
-      </div>
-      <div class="btn-group">
-        <button class="icon-btn" id="settings" aria-label="Settings">
-        ${ICON_SETTINGS}
-        </button>
-        <button class="my-av" id="myProfile" aria-label="My profile">
-          ${initials("Oliver Smith")}
-        </button> 
-      </div>
-    </div>
-  </header>
-  <main>
-    <div class="main-row">
-      <div class="msg-row">
-        <div id="msgs">
-          <div class="av" style="background:#26c6da">
-          EW
-          <span class="unread-badge">3</span>
-          </div>
-          <div class="av" style="background:#26c61a">
-          HS
-          <span class="unread-badge">99</span>
-         </div>
+  <div class="page-wrap">
+    <header class="top">
+      <div class="bar">
+        <div class="brand">
+          <div class="logo">${ICON_USER}</div>
+          Myfanmeet
         </div>
-        <button id="msgExpand" class="msg-arrow" aria-label="">›</button>
+        <div class="btn-group">
+          <button class="icon-btn" id="settings" aria-label="Settings">
+            ${ICON_SETTINGS}
+          </button>
+          <button class="my-av" id="myProfile" aria-label="My profile">
+            ${initials("Oliver Smith")}
+          </button> 
+        </div>
       </div>
-    </div>
-    <div class="main-row">
-      <div class="search">
-        <label class="field">
-          ${ICON_SEARCH}
-          <input id="querySearching" type="search" placeholder="Search..." autocomplete="off" />
-        </label>
-        <button class="icon-btn" id="searchFilter" aria-label="">
-        ${ICON_FILTER_SLIDERS}
-      </button>
+    </header>
+    <main>
+      <div class="main-row">
+        <div class="msg-row">
+          <div id="msgs">
+            <div class="av" style="background:#26c6da">
+            EW
+            <span class="unread-badge">3</span>
+            </div>
+            <div class="av" style="background:#26c61a">
+            HS
+            <span class="unread-badge">99</span>
+           </div>
+          </div>
+          <button id="msgExpand" class="msg-arrow" aria-label="">›</button>
+        </div>
       </div>
-      <div id="listPeople"></div>
-    </div>
-  </main>
+      <div class="main-row">
+        <div class="search">
+          <label class="field">
+            ${ICON_SEARCH}
+            <input id="querySearching" type="search" placeholder="Search..." autocomplete="off" />
+          </label>
+          <button class="icon-btn" id="searchFilter" aria-label="">
+          ${ICON_FILTER_SLIDERS}
+        </button>
+        </div>
+        <div id="listPeople"></div>
+      </div>
+    </main>
+  </div>
   <button class="fab fab-shorts" id="fabShorts" aria-label="Shorts">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="6" y="2" width="12" height="20" rx="3"/>

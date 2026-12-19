@@ -9,7 +9,7 @@
   };
 
   const profilePage = document.createElement("div");
-  profilePage.className = "wrap profilePage";
+  profilePage.className = "page-wrap profilePage";
   profilePage.innerHTML = `
   <header class="ptop">
     <button class="icon-btn" id="profileBack" aria-label="Back">${ICON_BACK}</button>

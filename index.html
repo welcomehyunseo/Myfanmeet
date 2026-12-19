@@ -47,15 +47,69 @@
         background: #fff;
         z-index: 10;
       }
-      .wrap {
+      #app {
         max-width: 640px;
         margin: 0 auto;
         position: fixed;
         inset: 0;
-        z-index: 100;
-        background: #fff; /* 배경이 투명하면 아래 홈이 비쳐 보이므로 필수 */
-        overflow-y: auto;
+        
+        overflow: hidden; /* 껍데기는 스크롤 안 함 */
       }
+      .page-wrap {
+        background: #fff;
+        position: absolute;
+        padding-bottom: 244px;;
+        inset: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain; /* 스크롤 끝에서 아래 페이지로 전파 방지 */
+      }
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        background: #fff;
+        /*z-index: var(--max-z-index, 999999999);*/
+        transition: opacity 0.3s;
+      }
+      #page-loader.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .page-loader-logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 22px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: linear-gradient(135deg, var(--cyan), var(--cyan-d));
+        box-shadow: 0 8px 24px rgba(0, 188, 212, 0.35);
+        animation: page-loader-pulse 1.2s ease-in-out infinite;
+      }
+      .page-loader-logo svg {
+        width: 38px;
+        height: 38px;
+      }
+      .page-loader-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: 0.5px;
+      }
+      @keyframes page-loader-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+      }
+
       .toast {
         position: fixed;
         left: 50%;
@@ -76,10 +130,28 @@
         transform: translateX(-50%);
       }
     </style>
+    <link rel="stylesheet" href="pages.css" />
     <link rel="stylesheet" href="profile.css" />
     <link rel="stylesheet" href="home.css" />
   </head>
   <body>
+    <div id="page-loader" aria-label="Loading">
+      <div class="page-loader-logo">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </div>
+      <div class="page-loader-name">Myfanmeet</div>
+    </div>
+    <div id="app"></div>
     <div class="toast" id="toast"></div>
 
     <script src="const.js" defer></script>

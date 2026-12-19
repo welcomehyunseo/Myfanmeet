@@ -176,7 +176,7 @@
 }
 
 .homePage main {
-  margin-bottom: 144px;
+  margin-bottom: 0px;
 }
 .homePage main .main-row {
   border-bottom: 1px solid var(--line);
