@@ -67,6 +67,7 @@
       region: "Bangkok",
       on: 1,
       callWith: "Minseo Park",
+      star: true,
     },
     {
       name: "Emma Johnson",
@@ -77,7 +78,14 @@
     },
     { name: "Sakura Tanaka", country: "Japan", region: "Osaka", on: 1 },
     { name: "Lucas Martin", country: "France", region: "Lyon", on: 0 },
-    { name: "Mei Lin", country: "Taiwan", region: "Taipei", on: 1, unread: 3 },
+    {
+      name: "Mei Lin",
+      country: "Taiwan",
+      region: "Taipei",
+      on: 1,
+      unread: 3,
+      star: true,
+    },
     { name: "Arjun Patel", country: "India", region: "Mumbai", on: 0 },
     { name: "Sofia Rossi", country: "Italy", region: "Florence", on: 1 },
     { name: "Noah Schmidt", country: "Germany", region: "Hamburg", on: 0 },
@@ -121,13 +129,14 @@
       <div class="av-group">
         <div class="av" style="background:${c}">
           ${initials(p.name)}${p.on || me ? (p.callWith ? "" : "<i></i>") : ""}
+          ${p.star ? `<span class="star-badge">${ICON_STAR}</span>` : ""}
         </div>
         ${
-        p.callWith
-     ? `<div class="call-av" style="background:${callColor(p.callWith)}" title="${esc(p.callWith)}">
+          p.callWith
+            ? `<div class="call-av" style="background:${callColor(p.callWith)}" title="${esc(p.callWith)}">
           ${initials(p.callWith)}
         </div>`
-     : ``
+            : ``
         }   
       </div>
       <div class="info">
