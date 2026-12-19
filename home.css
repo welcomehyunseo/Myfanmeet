@@ -175,8 +175,43 @@
   border: 2px solid #fff;
 }
 
+.homePage main {
+  margin-bottom: 144px;
+}
 .homePage main .main-row {
   border-bottom: 1px solid var(--line);
+}
+
+.homePage .fab {
+  position: fixed;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  z-index: var(--z-fab);
+}
+.homePage .fab svg {
+  width: 26px;
+  height: 26px;
+}
+.homePage .fab:active {
+  transform: scale(0.94);
+}
+.homePage .fab-play {
+  bottom: 16px;
+  background: #5e3ebc;
+  width: 64px;
+  height: 64px;
+}
+.homePage .fab-shorts {
+  bottom: 90px;
+  background: #26c6da;
 }
 
 .homePage .msg-row {
@@ -324,38 +359,43 @@
   from { opacity: 0.9; transform: scale(0.85); }
   to   { opacity: 0;   transform: scale(1.3); }
 }
-.homePage #listPeople .star-badge {
-  position: absolute;
-  top: -4px;
-  right: 0px;
-  width: 16px;
-  height: 16px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff;
-  color: #ffc107;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
-}
-.homePage #listPeople .star-badge svg {
-  width: 13px;
-  height: 13px;
-  fill: currentColor;
-}
+
 .homePage #listPeople .row .profile .info {
   flex: 1;
   min-width: 0;
 }
 .homePage #listPeople .row .profile .name {
+  display: flex;
+  align-items: center;
+  gap: 0px;
   font-weight: 600;
   font-size: 16px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.homePage #listPeople .star-badge {
+  
+  width: 14px;
+  height: 14px;
+  display: grid;
+  margin-left: 0px;
+  margin-bottom: 7px;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffc107;
+  box-shadow: 0 0 0 0px rgba(0, 0, 0, 0.15);
+}
+.homePage #listPeople .star-badge svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  
+}
 .homePage #listPeople .row .profile .cat {
   display: inline-block;
-  margin-left: 8px;
+  margin-left: 10px;
   padding: 2px 8px;
   font-size: 11px;
   font-weight: 600;
@@ -411,7 +451,43 @@
 .homePage #listPeople .row.open .actions-wrap > .actions {
   opacity: 1;
 }
-.homePage #listPeople .row:not(.me) .profile {
+.homePage #listPeople .actions { align-items: flex-start; }
+.homePage #listPeople .play-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: 120px;
+}
+
+/* 버튼은 절대 줄어들지 않게 */
+.homePage #listPeople .play-wrap .icon-btn {
+  flex: 0 0 auto;
+}
+
+/* 텍스트 영역: 남은 공간만 쓰고 넘치면 자르기 */
+.homePage #listPeople .play-meta {
+  flex: 1 1 0;
+  min-width: 0;          /* 이게 핵심: 없으면 ellipsis가 안 먹어요 */
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.homePage #listPeople .play-meta b,
+.homePage #listPeople .play-meta span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.homePage #listPeople .play-meta span {
+  color: #9aa4a8;
+}.homePage #listPeople .row:not(.me) .profile {
   cursor: pointer;
 }
 .homePage #listPeople .row .actions-wrap button {

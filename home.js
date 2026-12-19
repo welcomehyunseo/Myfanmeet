@@ -47,7 +47,19 @@
       <div id="listPeople"></div>
     </div>
   </main>
+  <button class="fab fab-shorts" id="fabShorts" aria-label="Shorts">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="2" width="12" height="20" rx="3"/>
+      <path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/>
+    </svg>
+  </button>
+  <button class="fab fab-play" id="fabPlay" aria-label="Play">
+    ${ICON_PLAY_OUTLINE}
+  </button>
 `;
+
+  homePage.style.setProperty("--z-fab", MAX_Z_INDEX - 1);
+
   const ME = { name: "Jiwoo Kim", country: "South Korea", region: "Seoul" };
   const PEOPLE = [
     {
@@ -60,6 +72,9 @@
       live: true,
       callWith: "Anan Chaiyasit",
       category: "Singing",
+      star: true,
+      price: 300,
+      waiting: 0,
     },
     {
       name: "Anan Chaiyasit",
@@ -68,6 +83,8 @@
       on: 1,
       callWith: "Minseo Park",
       star: true,
+      price: 300,
+      waiting: 0,
     },
     {
       name: "Emma Johnson",
@@ -75,6 +92,8 @@
       region: "California",
       on: 0,
       category: "JustChatting",
+      price: 300,
+      waiting: 0,
     },
     { name: "Sakura Tanaka", country: "Japan", region: "Osaka", on: 1 },
     { name: "Lucas Martin", country: "France", region: "Lyon", on: 0 },
@@ -129,7 +148,7 @@
       <div class="av-group">
         <div class="av" style="background:${c}">
           ${initials(p.name)}${p.on || me ? (p.callWith ? "" : "<i></i>") : ""}
-          ${p.star ? `<span class="star-badge">${ICON_STAR}</span>` : ""}
+          
         </div>
         ${
           p.callWith
@@ -142,6 +161,7 @@
       <div class="info">
         <div class="name">
          ${esc(p.name)}${me ? `<span class="tag">Me</span>` : ""}
+         ${p.star ? `<span class="star-badge">${ICON_STAR}</span>` : ""}
           ${p.category ? `<span class="cat" data-cat="${esc(p.category)}">${esc(p.category)}</span>` : ""}
         </div>
         <div class="sub">
@@ -162,12 +182,23 @@
           <button class="icon-btn dark" data-action="${ACTION_GIFT}" type="button" aria-label="">
             ${ICON_GIFT}
           </button>
-          <button class="icon-btn dark" data-action="${ACTION_PLAY}" type="button" aria-label="">
-            ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">ON</span>` : ""}
-          </button>
           <button class="icon-btn dark badge" data-action="${ACTION_MSG}" type="button" aria-label="">
             ${ICON_MAIL}${p.unread ? `<span class="badge">${p.unread}</span>` : ""}
           </button>
+          <div class="play-wrap">
+            <button class="icon-btn dark" data-action="${ACTION_PLAY}" type="button" aria-label="">
+              ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">ON</span>` : ""}
+            </button>
+            ${
+              p.price != null
+                ? `
+            <div class="play-meta">
+              <b>${p.price} P/min</b>
+              <span>${p.waiting || 0} Waiting</span>
+            </div>`
+                : ""
+            }
+          </div>    
           <button class="icon-btn dark" data-action="${ACTION_USER}" type="button" aria-label="">
             ${ICON_USER}
           </button>
@@ -176,6 +207,7 @@
       `
     }
   </div>
+  
 `;
   }
 
@@ -257,6 +289,18 @@
       r.classList.toggle("open", r.dataset.name === openName);
     });
   });
+  homePage
+    .querySelector(".homePage #fabPlay")
+    .addEventListener("click", function () {
+      toast("Play");
+      // pushPage("play"); // 이동할 페이지가 정해지면 활성화
+    });
+  homePage
+    .querySelector(".homePage #fabShorts")
+    .addEventListener("click", function () {
+      toast("Shorts");
+      // pushPage("shorts");
+    });
 
   addPage("home", homePage, homeRender);
 })();
